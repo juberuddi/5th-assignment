@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Issue Tracker</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-base-200 min-h-screen">
+
+    <div class="navbar bg-base-100 shadow-sm px-4 md:px-10 sticky top-0 z-50">
+        <div class="flex-1 gap-2">
+            <img src="assets/github-logo.png" class="w-8" alt="logo">
+            <a class="text-xl font-bold tracking-tight">GitIssues</a>
+        </div>
+        <div class="flex-none gap-2">
+            <div class="join">
+                <input id="search-input" class="input input-bordered join-item input-sm md:input-md w-32 md:w-64" placeholder="Search issues..." />
+                <button onclick="handleSearch()" class="btn btn-primary join-item btn-sm md:btn-md">Search</button>
+            </div>
+        </div>
+    </div>
+
+    <main class="max-w-7xl mx-auto p-6">
+        <div role="tablist" class="tabs tabs-boxed mb-6 bg-base-100 p-2">
+            <a role="tab" id="tab-all" onclick="filterIssues('all')" class="tab tab-active font-semibold">All Issues</a>
+            <a role="tab" id="tab-open" onclick="filterIssues('open')" class="tab font-semibold">Open</a>
+            <a role="tab" id="tab-closed" onclick="filterIssues('closed')" class="tab font-semibold">Closed</a>
+        </div>
+
+        <div class="flex justify-between items-center mb-6 px-4">
+            <div class="flex items-center gap-2">
+                <span class="badge badge-ghost badge-lg font-bold" id="issue-count">0 Issues</span>
+            </div>
+            <div class="flex gap-4">
+                <span class="flex items-center gap-1 text-xs font-bold text-success">● OPEN</span>
+                <span class="flex items-center gap-1 text-xs font-bold text-secondary">● CLOSED</span>
+            </div>
+        </div>
+
+        <div id="loader" class="hidden flex flex-col items-center justify-center py-20">
+            <span class="loading loading-spinner loading-lg text-primary"></span>
+            <p class="mt-4 text-sm font-medium opacity-50">Syncing with server...</p>
+        </div>
+
+        <div id="issue-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            </div>
+    </main>
+
+    <dialog id="details_modal" class="modal modal-bottom sm:modal-middle">
+        <div class="modal-box border-t-8 border-primary">
+            <div id="modal-content">
+                </div>
+            <div class="modal-action">
+                <form method="dialog">
+                    <button class="btn btn-ghost">Close</button>
+                </form>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="script.js"></script>
+</body>
+</html>

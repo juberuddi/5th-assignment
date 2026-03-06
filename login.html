@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Issue Tracker</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-base-200 min-h-screen flex items-center justify-center">
+
+    <div class="card w-96 bg-base-100 shadow-xl border">
+        <div class="card-body">
+            <div class="flex flex-col items-center mb-4">
+                <img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" class="w-12 mb-2" alt="logo">
+                <h2 class="card-title text-2xl font-bold">Issue Tracker</h2>
+                <p class="text-sm opacity-60">Sign in to your account</p>
+            </div>
+
+            <div class="form-control w-full">
+                <label class="label"><span class="label-text font-semibold">Username</span></label>
+                <input id="username" type="text" placeholder="admin" class="input input-bordered w-full" />
+            </div>
+
+            <div class="form-control w-full mt-2">
+                <label class="label"><span class="label-text font-semibold">Password</span></label>
+                <input id="password" type="password" placeholder="admin123" class="input input-bordered w-full" />
+            </div>
+
+            <div class="card-actions mt-6">
+                <button onclick="handleLogin()" class="btn btn-neutral w-full text-white">Sign In</button>
+            </div>
+
+            <div class="mt-4 bg-info/10 p-3 rounded-lg text-xs text-info-content border border-info/20">
+                <p><strong>Demo Credential:</strong> admin / admin123</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleLogin() {
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            if(user === 'admin' && pass === 'admin123') {
+                localStorage.setItem('isLoggedIn', 'true');
+                window.location.href = 'index.html';
+            } else {
+                alert("Incorrect username or password!");
+            }
+        }
+    </script>
+</body>
+</html>
