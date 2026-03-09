@@ -1,4 +1,4 @@
-// Login Check (Ager motoi)
+
 if (!localStorage.getItem('isLoggedIn')) {
     window.location.href = 'login.html';
 }
@@ -9,13 +9,15 @@ window.onload = () => {
     loadAllIssues();
 };
 
+
+
+
 async function loadAllIssues() {
     toggleLoader(true);
     try {
         const response = await fetch('https://phi-lab-server.vercel.app/api/v1/lab/issues');
         const result = await response.json();
         
-        // API response structure check: result.data te array thake
         if (result && Array.isArray(result.data)) {
             allIssues = result.data;
         } else if (Array.isArray(result)) {
@@ -31,12 +33,14 @@ async function loadAllIssues() {
     }
 }
 
+
+
 function renderData(issues) {
     const container = document.getElementById('issue-container');
     const countDisplay = document.getElementById('issue-count');
     
     container.innerHTML = "";
-    // X Issues Found lekha ta fix kora holo
+   
     countDisplay.innerText = `${issues ? issues.length : 0} Issues Found`;
 
     if (!issues || issues.length === 0) {
@@ -44,8 +48,10 @@ function renderData(issues) {
         return;
     }
 
+
+
     issues.forEach(issue => {
-        // Requirement: Status onujayi border color
+        
         const statusLower = issue.status?.toLowerCase();
         const borderTheme = statusLower === 'open' ? 'border-t-success' : 'border-t-secondary';
 
@@ -83,7 +89,9 @@ function renderData(issues) {
     });
 }
 
-// Search (Requirement onujayi)
+
+
+
 async function handleSearch() {
     const text = document.getElementById('search-input').value;
     if(!text) return loadAllIssues();
@@ -92,7 +100,9 @@ async function handleSearch() {
     try {
         const res = await fetch(`https://phi-lab-server.vercel.app/api/v1/lab/issues/search?q=${text}`);
         const result = await res.json();
-        // Search API-o result.data te array dite pare
+        
+
+
         const searchResults = Array.isArray(result) ? result : result.data;
         renderData(searchResults || []);
     } catch (err) {
@@ -102,7 +112,7 @@ async function handleSearch() {
     }
 }
 
-// Tab Filtering
+
 function filterIssues(type) {
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('tab-active'));
     document.getElementById(`tab-${type}`).classList.add('tab-active');
@@ -115,12 +125,12 @@ function filterIssues(type) {
     }
 }
 
-// Modal View (Requirement onujayi detail loading)
+
 async function openModal(id) {
     try {
         const res = await fetch(`https://phi-lab-server.vercel.app/api/v1/lab/issue/${id}`);
         const result = await res.json();
-        const data = result.data || result; // Single issue check
+        const data = result.data || result; 
 
         const modalContent = document.getElementById('modal-content');
         modalContent.innerHTML = `
